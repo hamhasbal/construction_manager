@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Report Action -->
+    <record id="action_report_profit_loss" model="ir.actions.report">
+        <field name="name">Profit and Loss</field>
+        <field name="model">construction.project</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">construction_manager.report_profit_loss</field>
+        <field name="report_file">construction_manager.report_profit_loss</field>
+        <field name="print_report_name">'Profit_Loss_' + object.name</field>
+    </record>
+
+    <!-- QWeb Template -->
+    <template id="report_profit_loss">
+        <t t-call="web.external_layout">
+            <t t-foreach="docs" t-as="proj">
+                <div class="page">
+                    <main class="o_report_layout" style="margin:20px;">
+                        <h2 class="text-center" style="margin-bottom:10px;">Profit &amp; Loss Report</h2>
+                        <h3 class="text-center" style="margin-bottom:20px;">
+                            <span t-field="proj.name" />
+                        </h3>
+
+                        <!-- Dates -->
+                        <p>
+                            <strong>Period:</strong>
+                            <span t-field="proj.start_date" /> – <span
+                                t-field="proj.end_date" />
+                        </p>
+
+                        <!-- Revenue -->
+                        <p>
+                            <strong>Revenue Target:</strong>
+                            <span t-field="proj.sale_value" />
+                        </p>
+
+                        <!-- Profit & Loss Table -->
+                        <table class="table table-sm o_report_table"
+                            style="width:100%; border:1px solid #000; margin-top:15px; border-collapse: collapse;">
+                            <thead style="background:#f0f0f0;">
+                                <tr>
+                                    <th style="padding:6px; border:1px solid #000;">Category</th>
+                                    <th
+                                        style="padding:6px; text-align:right; border:1px solid #000;">
+                                        Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Revenue -->
+                                <tr>
+                                    <td style="padding:6px; border:1px solid #000;">Revenue</td>
+                                    <td
+                                        style="text-align:right; padding:6px; border:1px solid #000;">
+                                        <span t-field="proj.sale_value" />
+                                    </td>
+                                </tr>
+
+                                <!-- Materials -->
+                                <tr>
+                                    <td style="padding:6px; border:1px solid #000;">Materials</td>
+                                    <td
+                                        style="text-align:right; padding:6px; border:1px solid #000;">
+                                        <span
+                                            t-esc="sum([(line.qty or 0) * (line.unit_price or 0) for line in proj.material_request_ids])" />
+                                    </td>
+                                </tr>
+
+                                <!-- Labour -->
+                                <tr>
+                                    <td style="padding:6px; border:1px solid #000;">Labour</td>
+                                    <td
+                                        style="text-align:right; padding:6px; border:1px solid #000;">
+                                        <span
+                                            t-esc="sum([line.total_cost or 0 for line in proj.labour_ids])" />
+                                    </td>
+                                </tr>
+
+                                <!-- Expenses -->
+                                <tr>
+                                    <td style="padding:6px; border:1px solid #000;">Expenses</td>
+                                    <td
+                                        style="text-align:right; padding:6px; border:1px solid #000;">
+                                        <span
+                                            t-esc="sum([line.amount or 0 for line in proj.expense_ids])" />
+                                    </td>
+                                </tr>
+
+                                <!-- Profit -->
+                                <tr style="background:#e8f5e9; font-weight:bold; font-size:14px;">
+                                    <td style="padding:6px; border:1px solid #000;">Profit (Net
+                                        Income)</td>
+                                    <td
+                                        style="text-align:right; padding:6px; border:1px solid #000;">
+                                        <span
+                                            t-esc="(proj.sale_value or 0)
+                                            - (sum([(line.qty or 0) * (line.unit_price or 0) for line in proj.material_request_ids])
+                                               + sum([line.total_cost or 0 for line in proj.labour_ids])
+                                               + sum([line.amount or 0 for line in proj.expense_ids]))" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </main>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

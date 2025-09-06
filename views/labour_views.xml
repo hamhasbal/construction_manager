@@ -1,0 +1,42 @@
+<odoo>
+    <record id="action_labour" model="ir.actions.act_window">
+        <field name="name">Labour Entries</field>
+        <field name="res_model">labour</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_labour" parent="menu_construction_root"
+        action="action_labour" />
+
+    <record id="view_labour_list" model="ir.ui.view">
+        <field name="model">labour</field>
+        <field name="arch" type="xml">
+            <list string="Labour Entries">
+                <field name="project_id" />
+                <field name="employee_id" />
+                <field name="date" />
+                <field name="hours" />
+                <field name="hourly_rate" />
+                <field name="total_cost" />
+            </list>
+        </field>
+    </record>
+    <record id="view_labour_form" model="ir.ui.view">
+        <field name="model">labour</field>
+        <field name="arch" type="xml">
+            <form string="Labour Entry">
+                <sheet>
+                    <group>
+                        <field name="project_id" />
+                        <field name="employee_id" />
+                        <field name="date" />
+                    </group>
+                    <group>
+                        <field name="hours" />
+                        <field name="hourly_rate" />
+                        <field name="total_cost" readonly="1" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

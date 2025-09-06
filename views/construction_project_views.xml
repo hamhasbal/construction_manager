@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Action to open Projects -->
+    <record id="action_construction_project" model="ir.actions.act_window">
+        <field name="name">Projects</field>
+        <field name="res_model">construction.project</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Link action to menu -->
+    <menuitem id="menu_construction_projects"
+        parent="menu_construction_root"
+        action="action_construction_project" />
+
+    <!-- List (tree) view -->
+    <record id="view_construction_project_list" model="ir.ui.view">
+        <field name="model">construction.project</field>
+        <field name="arch" type="xml">
+            <list string="Projects">
+                <field name="name" />
+                <field name="state" />
+                <field name="start_date" />
+                <field name="end_date" />
+                <field name="sale_value" />
+            </list>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="view_construction_project_form" model="ir.ui.view">
+        <field name="model">construction.project</field>
+        <field name="arch" type="xml">
+            <form string="Project">
+                <header>
+                    <!-- Print P&L button -->
+                    <button name="%(construction_manager.action_report_profit_loss)d"
+                        string="Print P&amp;L"
+                        type="action"
+                        class="btn-primary" />
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name" />
+                        <field name="state" />
+                        <field name="start_date" />
+                        <field name="end_date" />
+                        <field name="sale_value" />
+                    </group>
+
+                    <notebook>
+                        <page string="Material Plans">
+                            <field name="material_plan_ids">
+                                <list editable="bottom">
+                                    <field name="material_name" />
+                                    <field name="quantity" />
+                                    <field name="state" />
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Material Requests">
+                            <field name="material_request_ids">
+                                <list editable="bottom">
+                                    <field name="product_id" />
+                                    <field name="qty" />
+                                    <field name="unit_price" />
+                                    <field name="total_price" />
+                                    <field name="state" />
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Labour">
+                            <field name="labour_ids">
+                                <list editable="bottom">
+                                    <field name="employee_id" />
+                                    <field name="hours" />
+                                    <field name="hourly_rate" />
+                                    <field name="total_cost" />
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Expenses">
+                            <field name="expense_ids">
+                                <list editable="bottom">
+                                    <field name="name" />
+                                    <field name="amount" />
+                                    <field name="date" />
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="P and L Summary">
+                            <group>
+                                <field name="material_cost" />
+                                <field name="labour_cost" />
+                                <field name="expense_cost" />
+                                <field name="profit" />
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

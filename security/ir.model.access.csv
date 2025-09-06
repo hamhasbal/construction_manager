@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_construction_project,construction.project,model_construction_project,base.group_user,1,1,1,1
+access_material_plan,material.plan,model_material_plan,base.group_user,1,1,1,1
+access_material_request,material.request,model_material_request,base.group_user,1,1,1,1
+access_labour,labour,model_labour,base.group_user,1,1,1,1
+access_expense,expense,model_expense,base.group_user,1,1,1,1

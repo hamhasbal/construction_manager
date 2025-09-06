@@ -1,0 +1,40 @@
+<odoo>
+    <record id="action_expense" model="ir.actions.act_window">
+        <field name="name">Expenses</field>
+        <field name="res_model">expense</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_expense" parent="menu_construction_root"
+        action="action_expense" />
+
+    <record id="view_expense_list" model="ir.ui.view">
+        <field name="model">expense</field>
+        <field name="arch" type="xml">
+            <list string="Expenses">
+                <field name="project_id" />
+                <field name="name" />
+                <field name="amount" />
+                <field name="date" />
+                <field name="category" />
+            </list>
+        </field>
+    </record>
+    <record id="view_expense_form" model="ir.ui.view">
+        <field name="model">expense</field>
+        <field name="arch" type="xml">
+            <form string="Expense">
+                <sheet>
+                    <group>
+                        <field name="project_id" />
+                        <field name="name" />
+                        <field name="date" />
+                    </group>
+                    <group>
+                        <field name="amount" />
+                        <field name="category" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

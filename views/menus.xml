@@ -1,0 +1,12 @@
+<!-- views/menus.xml -->
+<odoo>
+    <menuitem id="menu_construction_root" name="Construction" />
+    <menuitem id="menu_construction_projects" name="Projects" parent="menu_construction_root"
+        sequence="10" />
+    <menuitem id="menu_material_plan" name="Material Plans" parent="menu_construction_root"
+        sequence="20" />
+    <menuitem id="menu_material_request" name="Material Requests" parent="menu_construction_root"
+        sequence="30" />
+    <menuitem id="menu_labour" name="Labour" parent="menu_construction_root" sequence="40" />
+    <menuitem id="menu_expense" name="Expenses" parent="menu_construction_root" sequence="50" />
+</odoo>
